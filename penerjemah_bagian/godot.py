@@ -4,7 +4,7 @@
 # ==========================================================
 # GODOT 3.x / 4.x  (.pck, .pck di dalam .exe, atau file lepas di folder assets APK)
 # Teks: tabel terjemahan bawaan (.translation), scene (.scn/.tscn), resource (.res/.tres), file dialog
-# (Dialogic .dtl/.json, Dialogue Manager .dialogue, Ink .json, JSON lain). Skrip (.gd/.gdc) TIDAK disentuh.
+# (Dialogic .dtl/.json, Dialogue Manager .dialogue, Ink .json, JSON lain). Dari skrip .gd hanya teks tampilan; .gdc TIDAK disentuh.
 # Inject: file pengganti dimasukkan ke .pck yang dibangun ulang dari salinan ASLI (atau file lepas ditimpa).
 # ==========================================================
 KODE_GODOT = re.compile(r"\[/?[A-Za-z_][^\[\]\n]{0,80}\]|\{\{?[^{}\n]{0,60}\}?\}|%[-+ 0-9.]*[sdifcxXo]|%%|\$\w+")
@@ -787,6 +787,41 @@ def gd_tscn_ganti(teks, ganti):
     return "".join(bagian)
 
 
+# ---------- skrip .gd (teks biasa; .gdc/.gde terkompilasi tidak disentuh) ----------
+# token: komentar atau string utuh, supaya tanda kutip di dalam komentar/string lain tidak salah dibaca
+RE_GD_TOKEN = re.compile(r'#[^\n]*'                                  # komentar
+                         r'|"{3}(?:\\.|[^\\])*?"{3}' r"|'{3}(?:\\.|[^\\])*?'{3}"
+                         r'|[&^$%]?"(?:\\.|[^"\\\n])*"' r"|[&^$%]?'(?:\\.|[^'\\\n])*'", re.S)
+# hanya tempat yang pasti tampil di layar: tr("..."), .text = "...", set_text("..."), dsb.
+RE_GD_TAMPIL = re.compile(r"(?:(?<![\w.])a?tr\(\s*|\.(?:text|bbcode_text|tooltip_text|hint_tooltip|placeholder_text|dialog_text|window_title|title)"
+                          r"\s*\+?=\s*|\.(?:set_text|set_bbcode|append_text|append_bbcode|set_tooltip_text|add_item)\(\s*)$")
+
+
+# nilai kamus: "text": "..." atau "lines": ["...", "..."] (boleh beberapa baris)
+RE_GD_KAMUS = re.compile(r"""["'](\w+)["']\s*:\s*(?:\[\s*(?:(?:"(?:\\.|[^"\\\n])*"|'(?:\\.|[^'\\\n])*')\s*,\s*)*)?$""")
+
+
+def gd_skrip_ambil(teks):
+    """-> [(mulai, akhir, teks)] string tampilan di skrip .gd; string lain dibiarkan."""
+    out = []
+    for m in RE_GD_TOKEN.finditer(teks):
+        t = m.group(0)
+        if t[0] not in "\"'" or t[:3] in ('"' * 3, "'" * 3):
+            continue
+        sisa = teks[m.end():m.end() + 40].lstrip(" \t")
+        # string yang disambung/dibandingkan/jadi indeks bisa berupa kunci -> lewati
+        if sisa[:1] in ("+", "[", "=", ":", ".") and not sisa.startswith(".format("):
+            continue
+        kamus = RE_GD_KAMUS.search(teks[max(0, m.start() - 2000):m.start()])
+        if not (RE_GD_TAMPIL.search(teks[teks.rfind("\n", 0, m.start()) + 1:m.start()])
+                or (kamus and kamus.group(1).lower() in KUNCI_TEKS)):
+            continue
+        v = gd_teks_buka(t[1:-1])
+        if layak_teks_umum(v, True):
+            out.append((m.start(), m.end(), v))
+    return out
+
+
 # ---------- sumber file Godot ----------
 def gd_cari_pck(d):
     """Daftar arsip PCK di folder d: *.pck, atau PCK yang menempel di executable."""
@@ -886,8 +921,10 @@ def godot_ekstrak(pr):
         low = rel.lower()
         if low.endswith((".gd", ".gdc", ".gde", ".cs")):
             skrip += 1
-        if not low.endswith((".translation", ".res", ".scn", ".tres", ".tscn", ".json", ".dtl", ".dialogue")):
+        if not low.endswith((".translation", ".res", ".scn", ".tres", ".tscn", ".json", ".dtl", ".dialogue", ".gd")):
             continue
+        if low.endswith(".gd") and low.startswith("addons/"):
+            continue                                        # plugin editor, bukan teks game
         if low.startswith((".godot/imported/", ".import/")) and not low.endswith((".translation", ".res", ".tres")):
             continue
         try:
@@ -913,6 +950,12 @@ def godot_ekstrak(pr):
                 for a, b, v, ktx, jenis in gd_res_teks(rs):
                     e = entri(rel, f"o/{a}", v, jenis)
                     e["grup"] = f"{tampil} • {ktx}"
+                    entries.append(e)
+            elif low.endswith(".gd"):
+                teks = data.decode("utf-8-sig")
+                for a, b, v in gd_skrip_ambil(teks):
+                    e = entri(rel, f"s/{a}", v, "ui")          # "ui": kunci tabel terjemahan ikut disaring
+                    e["grup"] = f"{tampil} • skrip"
                     entries.append(e)
             elif low.endswith((".tscn", ".tres")):
                 teks = data.decode("utf-8-sig")
@@ -959,7 +1002,7 @@ def godot_ekstrak(pr):
         if len(entries) < sebelum:
             print(f"  {sebelum - len(entries)} teks scene adalah kunci tabel terjemahan -> diterjemahkan lewat tabelnya.")
     if skrip:
-        print(f"  {skrip} file skrip (.gd/.gdc) tidak disentuh; teks yang ditulis langsung di skrip tidak ikut.")
+        print(f"  {skrip} file skrip: dari .gd hanya teks tampilan (tr, .text, dll.) yang diambil; .gdc/.cs tidak disentuh.")
     for alasan, n in gagal.most_common(5):
         print(f"  [Dilewati] {n} file: {alasan}")
     return entries
@@ -1020,6 +1063,23 @@ def godot_inject(pr, entries, lap):
                     raise ValueError("jumlah resource berubah")
                 if rs.rscc:
                     baru = gd_kemas_rscc(baru)       # tetap terkompresi seperti aslinya (mode Deflate)
+            elif low.endswith(".gd"):
+                teks = data.decode("utf-8-sig")
+                posisi = {a: b for a, b, _ in gd_skrip_ambil(teks)}
+                gg = {}
+                for e, tl in daftar:
+                    a = int(e["path"].split("/")[1])
+                    if a in posisi:
+                        gg[a] = (posisi[a], tl)
+                    else:
+                        lap.lewati(e, "posisi teks berubah (ekstrak ulang)")
+                baru_t = gd_tscn_ganti(teks, gg)             # sisip string berkutip, sisanya utuh
+                if len(RE_GD_TOKEN.findall(baru_t)) != len(RE_GD_TOKEN.findall(teks)):
+                    raise ValueError("struktur skrip berubah")
+                baru = baru_t.encode("utf-8")
+                if data[:3] == b"\xef\xbb\xbf":
+                    baru = data[:3] + baru
+                n_ok = len(gg)
             elif low.endswith((".tscn", ".tres")):
                 teks = data.decode("utf-8-sig")
                 posisi = {a: b for a, b, *_ in gd_tscn_ambil(teks)}
