@@ -1,6 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
 <adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">
-    <background android:drawable="@color/ikon_latar"/>
-    <foreground android:drawable="@mipmap/ic_launcher_depan"/>
-    <monochrome android:drawable="@mipmap/ic_launcher_depan"/>
+    <background android:drawable="@drawable/ikon_k_latar"/>
+    <foreground android:drawable="@drawable/ikon_k"/>
 </adaptive-icon>
