@@ -24,6 +24,20 @@ def _string_ber_jp(teks):
     return bool(JP.search(teks))
 
 
+RE_KALIMAT_LATIN = re.compile(r"[A-Za-z\u00c0-\u024f]{2,}(?:['\u2019][a-z]+)?[,.!?]?[ \t]+[A-Za-z\u00c0-\u024f]{2,}")
+RE_STRING_KODE = re.compile(r"""(["'`])((?:(?!\1)[^\\\n]|\\.)*)\1""")
+
+
+def _mungkin_teks(teks):
+    """Teks tampilan dalam bahasa apa pun: Jepang/Han, aksara lain (Korea, Kiril, Thai, dst.), atau kalimat Latin 2+ kata."""
+    return bool(JP.search(teks) or AKSARA_LAIN.search(teks) or RE_KALIMAT_LATIN.search(teks))
+
+
+def _script_berteks(kode):
+    """Script call: hanya isi string-nya yang dinilai, supaya kode biasa tidak ikut terambil."""
+    return _string_ber_jp(kode) or any(_mungkin_teks(m.group(2)) for m in RE_STRING_KODE.finditer(kode))
+
+
 def _entri_tinjau(nama, path, original, kind, alasan=None):
     return {"file": nama, "path": path, "original": original, "translation": "", "boleh": None, "kind": kind,
             "alasan": alasan or kind, "saran": SARAN_TINJAU.get(kind, "hati-hati"),

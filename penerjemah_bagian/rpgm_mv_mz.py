@@ -78,21 +78,21 @@ def mv_daftar_list(obj, path, hasil, nama, tinjau=None):
                 j += 1
             gabung = "\n".join(baris)
             if kode == 108:
-                if (_string_ber_jp(gabung) and not re.match(r"^\s*<[A-Za-z]", gabung) and not re.match(r"^\s*@[A-Za-z_]", gabung)
+                if (_mungkin_teks(gabung) and not re.match(r"^\s*<[A-Za-z]", gabung) and not re.match(r"^\s*@[A-Za-z_]", gabung)
                         and not re.match(r"^\s*[\-=*#\\/]{3,}\s*$", gabung)):
                     tinjau.append(_entri_tinjau(nama, f"{path}/{i}/comment", gabung, "komentar"))
-            elif _string_ber_jp(gabung):
+            elif _script_berteks(gabung):
                 for m in SCRIPT_TEKS_AMAN_JS.finditer(gabung):
                     isi = js_buka(m.group(2))
-                    if _string_ber_jp(isi):
+                    if _mungkin_teks(isi):
                         tinjau.append(_entri_tinjau(nama, f"{path}/{i}/script_aman/{m.start()}", isi, "script_aman"))
-                if _string_ber_jp(SCRIPT_TEKS_AMAN_JS.sub("", gabung)):
+                if _script_berteks(SCRIPT_TEKS_AMAN_JS.sub("", gabung)):
                     tinjau.append(_entri_tinjau(nama, f"{path}/{i}/script", gabung, "script_manual", alasan="script:355"))
             i = j
             continue
         elif tinjau is not None and kode in (356, 357) and par:
             teks = par[0] if kode == 356 else json.dumps(par[3] if len(par) > 3 else par, ensure_ascii=False)
-            if isinstance(teks, str) and _string_ber_jp(teks):
+            if isinstance(teks, str) and (JP.search(teks) or AKSARA_LAIN.search(teks)):
                 nm = (teks.split() or ["?"])[0] if kode == 356 else str(par[0])
                 tinjau.append(_entri_tinjau(nama, f"{path}/{i}/plugin_cmd", teks, "plugin_cmd", alasan=f"plugin_cmd:{nm}"))
         i += 1
