@@ -197,13 +197,13 @@ fun App(vm: MainViewModel) {
     }
     var screen by navState
     // Dibuka dari tombol beranda TL Projek K: langsung ke alatnya; kembali = tutup, balik ke beranda K.
-    val activity = androidx.compose.ui.platform.LocalContext.current as? android.app.Activity
-    val awal = remember { Screen.values().firstOrNull { it.name == activity?.intent?.getStringExtra("layar") } }
+    val hostK = androidx.compose.ui.platform.LocalContext.current as? android.app.Activity
+    val awal = remember { Screen.values().firstOrNull { it.name == hostK?.intent?.getStringExtra("layar") } }
     remember {
         if (awal != null && vm.mode() == 0) { screen = awal; if (awal != Screen.LIBRARY) navState.enterFromHome() }
         true
     }
-    androidx.compose.runtime.LaunchedEffect(screen) { if (awal != null && screen == Screen.HOME) activity?.finish() }
+    androidx.compose.runtime.LaunchedEffect(screen) { if (awal != null && screen == Screen.HOME) hostK?.finish() }
     val engine = vnEngine(engineId)
     // VN Tools > Unpack/Pack/Script Tools automatically use a special engine id (no specific engine)
     val auto = engineId == ScriptTools.AUTO
