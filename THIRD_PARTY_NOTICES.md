@@ -1,5 +1,11 @@
 # Lisensi pihak ketiga
 
+## FuruArc
+
+`android/furuarc` berasal dari FuruArc (https://github.com/Fueeru26/FuruArc), versi 1.07, lisensi GPL-3.0.
+Diubah untuk TL Projek K pada Desember 2026: dijadikan modul pustaka, tanpa ikon peluncur, "Buka dengan", dan pembaruan otomatis.
+Hak cipta tetap milik pembuat FuruArc; lihat `android/furuarc/LICENSE` dan `android/furuarc/THIRD_PARTY_NOTICES.md`.
+
 NgertiGame berlisensi [GNU GPL v3.0](LICENSE). Aplikasi Android (APK) juga membawa komponen dari pihak lain berikut. Setiap komponen tetap memakai lisensinya sendiri.
 
 ## Dibawa di dalam APK

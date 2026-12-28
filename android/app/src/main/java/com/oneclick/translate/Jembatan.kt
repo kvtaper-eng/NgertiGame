@@ -203,6 +203,12 @@ class Jembatan(private val a: MainActivity) {
         return ""
     }
 
+    /** Buka alat FuruArc (modul :furuarc). */
+    @JavascriptInterface
+    fun bukaFuruArc() {
+        a.runOnUiThread { a.startActivity(Intent(a, com.furuarc.app.MainActivity::class.java)) }
+    }
+
     @JavascriptInterface
     fun pesan(teks: String) {
         a.runOnUiThread { Toast.makeText(a, teks, Toast.LENGTH_SHORT).show() }

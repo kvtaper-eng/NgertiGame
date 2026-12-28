@@ -959,6 +959,7 @@ const FITUR=[
  {id:"lanjut",ik:"daftar",w:"ab",nama:"Laporan & alat lain",jalur:"Game › Lanjutan",ket:"Laporan lengkap, kalimat terlewat, ekspor/impor.",kata:"lanjutan laporan",ruang:"lanjut"},
  {id:"pc",ik:"edit",w:"ab",nama:"Edit terjemahan dari PC (Wi‑Fi)",jalur:"Alat",ket:"Buka editor di browser laptop/PC yang terhubung ke Wi‑Fi yang sama: layar besar dan keyboard, perubahan langsung tersimpan di HP.",kata:"pc laptop komputer wifi browser editor keyboard",aksi:()=>editPC()},
  {id:"kamusg",ik:"buku",w:"hj",nama:"Kamus global",jalur:"Alat",ket:"Lihat, cari, ubah, atau hapus terjemahan yang dibagi antar semua game.",kata:"kamus global memori terjemahan edit ubah hapus",aksi:()=>dorong("sKamus")},
+ {id:"furuarc",ik:"arsip",w:"ab",nama:"Alat FuruArc",jalur:"Alat",ket:"Bongkar & pasang arsip dan naskah game (visual novel, RPG Maker, Unity, dll.) dengan FuruArc.",kata:"furuarc bongkar arsip unpack repack visual novel unity naskah media",aksi:()=>OCT.bukaFuruArc()},
  {id:"ruang",ik:"hapus",w:"mr",nama:"Bersihkan ruang penyimpanan",jalur:"Alat",ket:"Lihat apa yang memakan ruang (cache kompres, sisa proses, APK lama) lalu hapus yang tidak perlu.",kata:"bersihkan ruang penyimpanan cache hapus memori sampah sisa penuh",aksi:()=>bukaBersih()},
  {id:"kunci",ik:"kunci",w:"ab",nama:"Pencari Kunci enkripsi",jalur:"Pengaturan",ket:"Cari & uji kunci enkripsi game; mode mendalam memecah kunci AES Godot/Unreal dari exe.",kata:"kunci key enkripsi encryption dekripsi decrypt aes xor rpa unity godot unreal kirikiri xp3 siglus catsystem rpg maker sandi password",aksi:()=>bukaKunci()},
  {id:"porting",ik:"android",w:"hj",nama:"Porting game PC ke Android",jalur:"Pengaturan",ket:"Periksa apakah game Godot, LÖVE, Ren'Py, RPG Maker, dll. bisa jadi APK, lalu buat APK dengan tombol layar.",kata:"porting android apk godot love love2d renpy ren'py visual novel pc tombol layar kontrol",aksi:()=>bukaPorting()},
@@ -967,7 +968,7 @@ const FITUR=[
  {id:"mutu",ik:"sinyal",w:"hj",nama:"Uji mutu AI",jalur:"Pengaturan",ket:"Satu terjemahan kecil per penyedia: cek balasan lengkap dan kode game utuh.",kata:"uji mutu kualitas penyedia",aksi:()=>jalankan("uji_mutu_ai",null,"Uji mutu AI")},
  {id:"panduan",ik:"help",w:"ab",nama:"Panduan pemula",jalur:"Pengaturan",ket:"Penjelasan cara memakai langkah demi langkah.",kata:"panduan bantuan help cara",aksi:()=>bukaPanduan()}
 ];
-const GRUP=[["Mulai: tambah game",["tambah","folder","massal"]],["Kerjakan & periksa",["terjemah","periksa","kamusg","pc"]],["Gambar & berkas game",["gambar","berkas","lanjut"]],["Hasil & bagikan",["apk","porting","kompres"]],["Pemulihan & penyimpanan",["pulih","ruang"]],["AI & bantuan",["kunci","cek","panduan"]]];
+const GRUP=[["Mulai: tambah game",["tambah","folder","massal"]],["Kerjakan & periksa",["terjemah","periksa","kamusg","pc"]],["Gambar & berkas game",["gambar","berkas","furuarc","lanjut"]],["Hasil & bagikan",["apk","porting","kompres"]],["Pemulihan & penyimpanan",["pulih","ruang"]],["AI & bantuan",["kunci","cek","panduan"]]];
 const fitur=id=>FITUR.find(f=>f.id===id);
 let FAV=ls("fav",["tambah","terjemah","periksa","kompres"]);
 

@@ -14,4 +14,5 @@ dependencyResolutionManagement {
 }
 rootProject.name = "NgertiGame"
 include(":app")
+include(":furuarc")
 include(":pembungkus")   // pembungkus game HTML5 -> APK (dibawa aplikasi sebagai assets/pembungkus.apk)
