@@ -205,8 +205,8 @@ class Jembatan(private val a: MainActivity) {
 
     /** Buka alat FuruArc (modul :furuarc). */
     @JavascriptInterface
-    fun bukaFuruArc() {
-        a.runOnUiThread { a.startActivity(Intent(a, com.furuarc.app.MainActivity::class.java)) }
+    fun bukaFuruArc(layar: String) {
+        a.runOnUiThread { a.startActivity(Intent(a, com.furuarc.app.MainActivity::class.java).putExtra("layar", layar)) }
     }
 
     @JavascriptInterface

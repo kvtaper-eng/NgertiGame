@@ -986,7 +986,17 @@ const FITUR=[
  {id:"lanjut",ik:"daftar",w:"ab",nama:"Laporan & alat lain",jalur:"Game › Lanjutan",ket:"Laporan lengkap, kalimat terlewat, ekspor/impor.",kata:"lanjutan laporan",ruang:"lanjut"},
  {id:"pc",ik:"edit",w:"ab",nama:"Edit terjemahan dari PC (Wi‑Fi)",jalur:"Alat",ket:"Buka editor di browser laptop/PC yang terhubung ke Wi‑Fi yang sama: layar besar dan keyboard, perubahan langsung tersimpan di HP.",kata:"pc laptop komputer wifi browser editor keyboard",aksi:()=>editPC()},
  {id:"kamusg",ik:"buku",w:"hj",nama:"Kamus global",jalur:"Alat",ket:"Lihat, cari, ubah, atau hapus terjemahan yang dibagi antar semua game.",kata:"kamus global memori terjemahan edit ubah hapus",aksi:()=>dorong("sKamus")},
- {id:"furuarc",ik:"arsip",w:"ab",nama:"Alat FuruArc",jalur:"Alat",ket:"Bongkar & pasang arsip dan naskah game (visual novel, RPG Maker, Unity, dll.) dengan FuruArc.",kata:"furuarc bongkar arsip unpack repack visual novel unity naskah media",aksi:()=>OCT.bukaFuruArc()},
+ {id:"furuarc",ik:"arsip",w:"ab",nama:"Alat FuruArc",jalur:"Alat",ket:"Bongkar & pasang arsip dan naskah game (visual novel, RPG Maker, Unity, dll.) dengan FuruArc.",kata:"furuarc bongkar arsip unpack repack visual novel unity naskah media",aksi:()=>OCT.bukaFuruArc("SUPPORT")},
+ {id:"fa_vn",ik:"arsip",w:"ab",nama:"Visual novel",jalur:"Alat",ket:"Bongkar, kemas, naskah.",kata:"visual novel",aksi:()=>OCT.bukaFuruArc("VN_TOOLS")},
+ {id:"fa_rpgm",ik:"arsip",w:"ab",nama:"RPG Maker",jalur:"Alat",ket:"Aset, save, cheat, plugin.",kata:"rpg maker",aksi:()=>OCT.bukaFuruArc("RPGM_TOOLS")},
+ {id:"fa_media",ik:"arsip",w:"ab",nama:"Konversi media",jalur:"Alat",ket:"Audio, gambar, video.",kata:"konversi media",aksi:()=>OCT.bukaFuruArc("MEDIA")},
+ {id:"fa_teks",ik:"arsip",w:"ab",nama:"Edit teks",jalur:"Alat",ket:"File naskah.",kata:"edit teks",aksi:()=>OCT.bukaFuruArc("TEXTEDIT")},
+ {id:"fa_gbr",ik:"arsip",w:"ab",nama:"Edit gambar",jalur:"Alat",ket:"Gambar game.",kata:"edit gambar",aksi:()=>OCT.bukaFuruArc("IMAGEEDIT")},
+ {id:"fa_cek",ik:"arsip",w:"ab",nama:"Periksa file",jalur:"Alat",ket:"Bandingkan, hex.",kata:"periksa file",aksi:()=>OCT.bukaFuruArc("FILECHECK")},
+ {id:"fa_file",ik:"arsip",w:"ab",nama:"Alat file",jalur:"Alat",ket:"Potong, gabung, ganti nama.",kata:"alat file",aksi:()=>OCT.bukaFuruArc("FILETOOLS")},
+ {id:"fa_putar",ik:"arsip",w:"ab",nama:"Pemutar media",jalur:"Alat",ket:"Audio dan video.",kata:"pemutar media",aksi:()=>OCT.bukaFuruArc("MPLAYER")},
+ {id:"fa_pustaka",ik:"arsip",w:"ab",nama:"Pustaka game",jalur:"Alat",ket:"Lihat isi game.",kata:"pustaka game",aksi:()=>OCT.bukaFuruArc("LIBRARY")},
+ {id:"fa_proyek",ik:"arsip",w:"ab",nama:"Proyek",jalur:"Alat",ket:"Langkah demi langkah.",kata:"proyek",aksi:()=>OCT.bukaFuruArc("PROJECT_MENU")},
  {id:"ruang",ik:"hapus",w:"mr",nama:"Bersihkan ruang penyimpanan",jalur:"Alat",ket:"Lihat apa yang memakan ruang (cache kompres, sisa proses, APK lama) lalu hapus yang tidak perlu.",kata:"bersihkan ruang penyimpanan cache hapus memori sampah sisa penuh",aksi:()=>bukaBersih()},
  {id:"kunci",ik:"kunci",w:"ab",nama:"Pencari Kunci enkripsi",jalur:"Pengaturan",ket:"Cari & uji kunci enkripsi game; mode mendalam memecah kunci AES Godot/Unreal dari exe.",kata:"kunci key enkripsi encryption dekripsi decrypt aes xor rpa unity godot unreal kirikiri xp3 siglus catsystem rpg maker sandi password",aksi:()=>bukaKunci()},
  {id:"porting",ik:"android",w:"hj",nama:"Porting game PC ke Android",jalur:"Pengaturan",ket:"Periksa apakah game Godot, LÖVE, Ren'Py, RPG Maker, dll. bisa jadi APK, lalu buat APK dengan tombol layar.",kata:"porting android apk godot love love2d renpy ren'py visual novel pc tombol layar kontrol",aksi:()=>bukaPorting()},
@@ -995,7 +1005,7 @@ const FITUR=[
  {id:"mutu",ik:"sinyal",w:"hj",nama:"Uji mutu AI",jalur:"Pengaturan",ket:"Satu terjemahan kecil per penyedia: cek balasan lengkap dan kode game utuh.",kata:"uji mutu kualitas penyedia",aksi:()=>jalankan("uji_mutu_ai",null,"Uji mutu AI")},
  {id:"panduan",ik:"help",w:"ab",nama:"Panduan pemula",jalur:"Pengaturan",ket:"Penjelasan cara memakai langkah demi langkah.",kata:"panduan bantuan help cara",aksi:()=>bukaPanduan()}
 ];
-const GRUP=[["Mulai: tambah game",["tambah","folder","massal"]],["Kerjakan & periksa",["terjemah","periksa","kamusg","pc"]],["Gambar & berkas game",["gambar","berkas","furuarc","lanjut"]],["Hasil & bagikan",["apk","porting","kompres"]],["Pemulihan & penyimpanan",["pulih","ruang"]],["AI & bantuan",["kunci","cek","panduan"]]];
+const GRUP=[["Mulai: tambah game",["tambah","folder","massal"]],["Kerjakan & periksa",["terjemah","periksa","kamusg","pc"]],["Gambar & berkas game",["gambar","berkas","furuarc","fa_vn","fa_rpgm","fa_media","fa_teks","fa_gbr","fa_cek","fa_file","fa_putar","fa_pustaka","fa_proyek","lanjut"]],["Hasil & bagikan",["apk","porting","kompres"]],["Pemulihan & penyimpanan",["pulih","ruang"]],["AI & bantuan",["kunci","cek","panduan"]]];
 const fitur=id=>FITUR.find(f=>f.id===id);
 let FAV=ls("fav",["tambah","terjemah","periksa","kompres"]);
 
@@ -1013,7 +1023,7 @@ const ENGINE=[
 const engineAktif=()=>ENGINE.find(e=>e.id===(S.saring.kel||""))||ENGINE[0];
 function rEngine(){
   const kel=engineAktif(),el=$("bEngine");
-  $("bCepat").innerHTML=[["terjemah","Terjemahkan","Game dan gambar"],["furuarc","Bongkar & kemas","Arsip VN dan RPGM"],["tambah","Tambah game","Dari APK atau ZIP"],["apk","Buat APK","Port ke Android"],["gambar","Teks gambar","Tulisan di gambar"],["kompres","Kecilkan","Ukuran game"],["kunci","Cari kunci","Arsip terenkripsi"],["semua","Semua alat","Periksa, pustaka, dll."]]
+  $("bCepat").innerHTML=[["terjemah","Terjemahkan","Game dan gambar"],["furuarc","Bongkar & kemas","Arsip VN dan RPGM"],["tambah","Tambah game","Dari APK atau ZIP"],["apk","Buat APK","Port ke Android"],["gambar","Teks gambar","Tulisan di gambar"],["kompres","Kecilkan","Ukuran game"],["kunci","Cari kunci","Arsip terenkripsi"],["fa_vn","Visual novel","Bongkar, kemas, naskah"],["fa_rpgm","RPG Maker","Aset, save, cheat, plugin"],["fa_media","Konversi media","Audio, gambar, video"],["fa_teks","Edit teks","File naskah"],["fa_gbr","Edit gambar","Gambar game"],["fa_cek","Periksa file","Bandingkan, hex"],["fa_file","Alat file","Potong, gabung, ganti nama"],["fa_putar","Pemutar media","Audio dan video"],["fa_pustaka","Pustaka game","Lihat isi game"],["fa_proyek","Proyek","Langkah demi langkah"],["semua","Semua alat","Daftar lengkap"]]
     .map(([id,n,k])=>'<button class="ubin" data-f="'+id+'"><b>'+n+'</b><span>'+k+'</span></button>').join("");
   pasangKlikFitur($("bCepat"));
   $("bCepat").querySelector('[data-f="semua"]').onclick=bukaAlat;

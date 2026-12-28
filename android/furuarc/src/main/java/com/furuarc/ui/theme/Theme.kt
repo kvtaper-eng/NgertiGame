@@ -126,6 +126,14 @@ fun buildPalette(dark: Boolean, accent: AccentColor, style: UiStyle = UiStyle.CL
         disabledBg = lerp(card, if (dark) Color.White else Color.Black, 0.08f), disabledFg = b.disabledFg,
         outline = b.outline, cardBorder = border,
     )
+    // Tampilan TL Projek K (hitam-hijau), dipakai sebagai gaya "Minimal".
+    if (style == UiStyle.MINIMAL) {
+        val bg = Color(0xFF111315); val card = Color(0xFF1B1E21); val ac = Color(0xFFC6F24E); val line = Color(0xFF30353A)
+        val tx = Color(0xFFF2F4F5); val mut = Color(0xFF9AA2A9)
+        return finish(Palette(dark = true, background = bg, card = card, iconBg = lerp(card, ac, 0.18f), iconFg = ac,
+            trailingBg = lerp(card, ac, 0.12f), trailingFg = ac, text = tx, muted = mut, accent = ac, onAccent = bg,
+            disabledBg = lerp(card, Color.White, 0.08f), disabledFg = mut, outline = line, cardBorder = line))
+    }
     return finish(when (style) {
         UiStyle.CLASSIC -> b
         // flat: no tint, cards blend into the background and are only outlined

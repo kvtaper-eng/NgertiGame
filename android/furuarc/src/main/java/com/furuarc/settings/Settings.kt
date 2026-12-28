@@ -34,7 +34,7 @@ data class AppSettings(
     val themeMode: Int = 0,
     val accent: AccentColor = AccentColor.BLUE,
     /** Display style offered in Settings: 12 = Blue Blossom (default), 0 = Classic, 1 = Minimal, 2 = Soft (other ids are no longer selectable and are replaced by 12 on load). */
-    val uiStyle: Int = 12,
+    val uiStyle: Int = 1,
     /** Navigation bar style offered in Settings: 7 = Classic Floating (default), 0 = Classic, 1 = Floating, 5 = Floating Icons, 6 = Floating Button (other ids are replaced by 7 on load). */
     val navStyle: Int = 7,
     /** Press animations and screen transitions. */
@@ -76,7 +76,7 @@ class SettingsStore(ctx: Context) {
             else if (sp.contains("dark")) (if (sp.getBoolean("dark", true)) 2 else 1) else 0,
             accent = AccentColor.values().firstOrNull { it.id == accentId } ?: AccentColor.BLUE,
             // styles removed from Settings (Gradient, Solid, themed ones, Seasonal) fall back to Blue Blossom
-            uiStyle = sp.getInt("uiStyle", 12).let { if (it in SHOWN_UI_STYLES) it else 12 },
+            uiStyle = (if (sp.getBoolean("lookK", false)) sp.getInt("uiStyle", 1) else 1).let { if (it in SHOWN_UI_STYLES) it else 12 },
             animations = sp.getBoolean("animations", true),
             haptics = sp.getBoolean("haptics", false),
             darkFrom = sp.getInt("darkFrom", 18).coerceIn(0, 23),
@@ -107,7 +107,7 @@ class SettingsStore(ctx: Context) {
         sp.edit()
             .putInt("themeMode", s.themeMode)
             .putString("accent", s.accent.id)
-            .putInt("uiStyle", s.uiStyle)
+            .putInt("uiStyle", s.uiStyle).putBoolean("lookK", true)
             .putBoolean("animations", s.animations)
             .putBoolean("haptics", s.haptics)
             .putInt("darkFrom", s.darkFrom)
