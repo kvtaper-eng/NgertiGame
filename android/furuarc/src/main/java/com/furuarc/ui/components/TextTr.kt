@@ -42,7 +42,7 @@ fun Text(
 ) {
     androidx.compose.material.Text(
         Tr.msg(LocalLang.current, text), modifier, color, fontSize, fontStyle, fontWeight, fontFamily, letterSpacing,
-        textDecoration, textAlign, lineHeight, overflow, softWrap, maxLines, onTextLayout, style,
+        textDecoration, textAlign, lineHeight, overflow, softWrap, maxLines, onTextLayout = onTextLayout, style = style,
     )
 }
 

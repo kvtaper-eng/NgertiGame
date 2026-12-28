@@ -1,6 +1,6 @@
 package com.furuarc.ui.nav
 
-import androidx.compose.animation.AnimatedContentScope
+import androidx.compose.animation.AnimatedContentTransitionScope
 import androidx.compose.animation.ContentTransform
 import androidx.compose.animation.EnterTransition
 import androidx.compose.animation.ExitTransition
@@ -53,7 +53,7 @@ object ScreenTransitions {
         dampingRatio = 0.86f, stiffness = 319f)
     private val tabScale = androidx.compose.animation.core.spring<Float>(dampingRatio = 0.86f, stiffness = 319f)
 
-    fun spec(scope: AnimatedContentScope<Screen>): ContentTransform = with(scope) {
+    fun spec(scope: AnimatedContentTransitionScope<Screen>): ContentTransform = with(scope) {
         if (!AppStyle.animations) return ContentTransform(EnterTransition.None, ExitTransition.None)
         val from = initialState
         val to = targetState

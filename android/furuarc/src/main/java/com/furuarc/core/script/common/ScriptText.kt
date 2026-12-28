@@ -256,6 +256,7 @@ object ScriptText {
             ScriptKind.QLIE -> scanQlie(lines, res)
             ScriptKind.ARTEMIS -> scanArtemis(lines, res)
             ScriptKind.CST, ScriptKind.SIGLUS, ScriptKind.ESCUDE, ScriptKind.HCB, ScriptKind.WS2, ScriptKind.SILKY, ScriptKind.CIRCUS, ScriptKind.BGI, ScriptKind.ITUFURU, ScriptKind.CSX -> throw IllegalStateException("Skrip biner")
+            ScriptKind.NEXAS, ScriptKind.YSTB -> {} // sama seperti perilaku asli: tidak ada hasil
         }
         return res
     }
